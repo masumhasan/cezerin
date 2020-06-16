@@ -42,15 +42,15 @@
     "theme:install": "./scripts/theme-install.sh",
     "theme:export": "./scripts/theme-export.sh",
     "theme:build": "babel theme/src -d theme/dist --presets react --plugins transform-class-properties --quiet && npm run webpack:store",
-    "build": "npm run compile && npm run theme:build && npm run webpack:admin",
-    "build:watch": "concurrently -n compile,webpackStore,webpackAdmin \"npm run compile:watch\" \"npm run webpack:store:watch\" \"npm run webpack:admin:watch\"",
+    "build": "node init && npm run compile && npm run theme:build && npm run webpack:admin",
+    "build:watch": "node init && concurrently -n compile,webpackStore,webpackAdmin \"npm run compile:watch\" \"npm run webpack:store:watch\" \"npm run webpack:admin:watch\"",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "prettier": "prettier --write \"src/**/*.js\" \"theme/**/*.js\"",
     "precommit": "lint-staged",
-    "start-api": "node -r esm src/api/server/index.js",
-    "start-store": "node -r esm dist/store/server/index.js",
-    "start": "concurrently npm:start-*"
+    "start-api": "node init && node -r esm src/api/server/index.js",
+    "start-store": "node init && node -r esm dist/store/server/index.js",
+    "start": "node init && concurrently npm:start-*"
   },
   "lint-staged": {
     "*.js": [
